@@ -9,7 +9,7 @@ import TopBar from './TopBar'
 const navLinks = [
   { to: '/', label: 'Inicio', kind: 'route' as const },
   { to: '/#proyectos', label: 'Proyectos', kind: 'scroll' as const },
-  { to: '/#que-frena', label: 'Productos', kind: 'scroll' as const },
+  { to: '/#que-frena', label: 'Tienda + CRM', kind: 'scroll' as const },
   { to: '/contacto', label: 'Contacto', kind: 'route' as const },
 ]
 

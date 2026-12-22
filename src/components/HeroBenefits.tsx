@@ -2,9 +2,9 @@ import { HeartHandshake, Clock, KeyRound, CreditCard } from 'lucide-react'
 
 const items = [
   { icon: HeartHandshake, title: 'Acompañamiento personalizado', text: 'Te atendemos directo por WhatsApp, respuesta en menos de 24 horas' },
-  { icon: Clock, title: 'Entrega en 10 días', text: 'Landing en 10 días · Tienda online en 4 semanas' },
+  { icon: Clock, title: 'Entrega en 4 semanas', text: 'Tu tienda y tu CRM, listos para vender' },
   { icon: KeyRound, title: 'Sin mensualidad', text: 'Pago único. El proyecto es tuyo' },
-  { icon: CreditCard, title: '30% adelanto, 70% al publicar', text: 'Pagas el resto cuando tu web ya está online' },
+  { icon: CreditCard, title: '30% adelanto, 70% al publicar', text: 'Pagas el resto cuando tu tienda ya está online' },
 ]
 
 export default function HeroBenefits() {

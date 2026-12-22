@@ -6,7 +6,7 @@ import { CONTACT_EMAIL, WHATSAPP_NUMBER, waLink } from '../lib/whatsapp'
 const navLinks = [
   { to: '/', label: 'Inicio' },
   { to: '/#proyectos', label: 'Proyectos' },
-  { to: '/#que-frena', label: 'Productos' },
+  { to: '/#que-frena', label: 'Tienda + CRM' },
   { to: '/contacto', label: 'Contacto' },
 ]
 

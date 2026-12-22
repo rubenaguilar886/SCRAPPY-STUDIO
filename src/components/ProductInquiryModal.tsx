@@ -45,7 +45,7 @@ function ProductInquiryForm({ product, onSubmitted }: { product: Product; onSubm
           value={business}
           onChange={e => setBusiness(e.target.value)}
           className="border border-gray-200 rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-gray-900 bg-white"
-          placeholder="Ej: Salón de belleza"
+          placeholder="Ej: Tienda de ropa"
         />
       </div>
       <div className="flex flex-col gap-1.5">

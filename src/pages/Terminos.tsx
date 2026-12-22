@@ -5,8 +5,7 @@ import { waLink } from '../lib/whatsapp'
 import { usePageTitle } from '../hooks/usePageTitle'
 
 const paymentSplits: Record<string, { adelanto: string; saldo: string }> = {
-  'landing-page': { adelanto: 'S/240', saldo: 'S/560' },
-  'tienda-online': { adelanto: 'S/780', saldo: 'S/1,820' },
+  'tienda-online': { adelanto: 'US$390', saldo: 'US$910' },
 }
 
 interface Section {
@@ -19,12 +18,12 @@ const sections: Section[] = [
     title: '1. Servicios que ofrecemos',
     body: (
       <>
-        <p className="mb-4">Trabajamos solo con 2 paquetes, para que la elección sea simple:</p>
+        <p className="mb-4">Trabajamos con un solo paquete, para que la elección sea simple:</p>
         <ul className="flex flex-col gap-2 list-disc pl-5">
           {products.map(p => (
             <li key={p.slug}>
-              <span className="font-semibold text-gray-900">{p.name}</span> — {p.priceLabel} (precio final,
-              incluye IGV), entrega en {p.deliveryDays}, {p.revisionRounds}.
+              <span className="font-semibold text-gray-900">{p.name}</span> — desde {p.priceLabel}
+              (incluye IGV), entrega en {p.deliveryDays}, {p.revisionRounds}.
             </li>
           ))}
         </ul>
@@ -36,9 +35,9 @@ const sections: Section[] = [
     body: (
       <>
         <p className="mb-4">
-          Todos los precios publicados incluyen IGV — el monto que ves es el que pagas, sin cargos adicionales
-          por ese concepto. Trabajamos con un esquema de <span className="font-semibold text-gray-900">30% de
-          adelanto y 70% de saldo</span>, así:
+          Los precios incluyen IGV. El precio publicado es el del paquete base; si tu proyecto necesita algo
+          adicional, te confirmamos el monto final antes de empezar. Trabajamos con un esquema de <span className="font-semibold text-gray-900">30% de
+          adelanto y 70% de saldo</span>. Para el paquete base:
         </p>
         <ul className="flex flex-col gap-2 list-disc pl-5">
           {products.map(p => (
@@ -61,7 +60,7 @@ const sections: Section[] = [
       <p>
         Una vez confirmado el adelanto, esperamos que nos envíes toda la información de tu negocio (textos,
         fotos, logo, accesos si aplican) — desde que la recibimos completa empieza a contar el plazo de entrega
-        (10 días para Landing Page, 4 semanas para Tienda Online). Con ese plazo armamos la primera versión
+        (4 semanas). Con ese plazo armamos la primera versión
         completa del proyecto, que te mostramos antes de publicarla.
       </p>
     ),
@@ -70,8 +69,7 @@ const sections: Section[] = [
     title: '4. Sesiones de ajustes',
     body: (
       <p>
-        Con la primera versión ya armada, tienes sesiones de ajustes antes de publicar el proyecto (1 sesión en
-        Landing Page, 4 sesiones en Tienda Online). Para aprovechar cada sesión, te pedimos juntar todos los
+        Con la primera versión ya armada, tienes sesiones de ajustes antes de publicar el proyecto (4 sesiones). Para aprovechar cada sesión, te pedimos juntar todos los
         cambios que quieras hacer y enviárnoslos en un solo mensaje, en vez de mandarlos uno por uno. Ajustes
         fuera de estas sesiones o del alcance original se cotizan aparte antes de hacerlos — nunca se cobra nada
         sin que lo sepas primero.

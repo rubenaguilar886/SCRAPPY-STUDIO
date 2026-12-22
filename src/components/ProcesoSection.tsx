@@ -4,7 +4,7 @@ import { Search, PenTool, Rocket, TrendingUp } from 'lucide-react'
 const steps = [
   { number: '01', icon: Search, title: 'Entender', description: 'Tu negocio y sus procesos.' },
   { number: '02', icon: PenTool, title: 'Diseñar', description: 'La solución que realmente necesitas.' },
-  { number: '03', icon: Rocket, title: 'Construir', description: 'Tu landing page o tienda online, lista para vender.' },
+  { number: '03', icon: Rocket, title: 'Construir', description: 'Tu tienda online y tu CRM, listos para vender.' },
   { number: '04', icon: TrendingUp, title: 'Mejorar', description: 'Medimos, aprendemos y evolucionamos.' },
 ]
 
@@ -147,7 +147,7 @@ export default function ProcesoSection() {
             </h2>
             <p className="text-sm sm:text-base text-gray-600 leading-relaxed max-w-2xl mx-auto" style={reveal(360)}>
               Antes de construir, entendemos tu negocio, a quién le vendes y qué necesitas para captar más clientes.
-              Con eso definimos si te conviene una landing page o una tienda online, y la diseñamos a tu medida.
+              Con eso definimos cómo debe vender tu tienda y qué necesitas controlar, y la diseñamos a tu medida.
             </p>
           </div>
 

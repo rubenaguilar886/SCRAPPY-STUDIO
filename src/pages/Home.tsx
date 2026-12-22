@@ -34,8 +34,8 @@ function Hero() {
           </h1>
 
           <p className="text-sm sm:text-base text-white/90 leading-relaxed mb-8 sm:mb-10">
-            Tiendas online y landing pages para negocios en Perú.
-            <br className="hidden sm:block" /> Entendemos tu negocio y construimos lo que necesita.
+            Tiendas online con CRM para negocios en Perú.
+            <br className="hidden sm:block" /> Tu cliente compra solo y tú controlas todo desde un panel.
           </p>
 
           <div className="flex items-center justify-center">
@@ -49,9 +49,6 @@ function Hero() {
             </RollBtn>
           </div>
 
-          <p className="mt-5 text-xs sm:text-sm text-white/85">
-            Landing desde S/800 · Tienda online desde S/2,600 · precios con IGV
-          </p>
         </div>
       </div>
     </section>
