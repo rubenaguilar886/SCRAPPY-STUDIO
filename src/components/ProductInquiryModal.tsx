@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react'
 import ModalShell from './ModalShell'
 import { RollBtn } from './ui'
 import { waLink } from '../lib/whatsapp'
+import { trackLead } from '../hooks/useMetaPixel'
 import { getProductBySlug, type Product } from '../data/products'
 import { useModal } from '../context/ModalContext'
 
@@ -18,6 +19,7 @@ function ProductInquiryForm({ product, onSubmitted }: { product: Product; onSubm
       business ? `Mi negocio: ${business}.` : null,
       phone ? `Mi número de contacto: ${phone}.` : null,
     ].filter(Boolean)
+    trackLead()
     window.open(waLink(lines.join(' ')), '_blank', 'noopener')
     onSubmitted()
   }

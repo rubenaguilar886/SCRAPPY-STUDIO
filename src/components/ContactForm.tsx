@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { RollBtn } from './ui'
 import { waLink } from '../lib/whatsapp'
+import { trackLead } from '../hooks/useMetaPixel'
 
 export default function ContactForm({ onSubmitted }: { onSubmitted?: () => void }) {
   const [name, setName] = useState('')
@@ -16,6 +17,7 @@ export default function ContactForm({ onSubmitted }: { onSubmitted?: () => void 
       phone ? `Mi número de contacto: ${phone}.` : null,
       message ? message : 'Quisiera cotizar una tienda online con CRM.',
     ].filter(Boolean)
+    trackLead()
     window.open(waLink(lines.join(' ')), '_blank', 'noopener')
     onSubmitted?.()
   }

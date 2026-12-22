@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { Mail, Phone } from 'lucide-react'
 import { Logo, Wordmark } from './ui'
+import { openCookiePreferences, PIXEL_ID } from '../lib/consent'
 import { CONTACT_EMAIL, WHATSAPP_NUMBER, waLink } from '../lib/whatsapp'
 
 const navLinks = [
@@ -24,7 +25,7 @@ export default function Footer() {
               Tu socio estratégico digital — diseñamos y construimos la parte online de tu negocio.
             </p>
             <a
-              href={waLink('Hola, quiero cotizar una página web')}
+              href={waLink('Hola, quiero cotizar una tienda online')}
               target="_blank"
               rel="noopener"
               className="flex items-center gap-2 text-sm text-white/70 hover:text-white transition-colors mb-2 w-fit"
@@ -62,6 +63,22 @@ export default function Footer() {
                   Términos y Condiciones
                 </Link>
               </li>
+              <li>
+                <Link to="/privacidad" className="text-sm font-medium text-white/80 hover:text-white transition-colors">
+                  Política de Privacidad
+                </Link>
+              </li>
+              {PIXEL_ID && (
+                <li>
+                  <button
+                    type="button"
+                    onClick={openCookiePreferences}
+                    className="text-sm font-medium text-white/80 hover:text-white transition-colors"
+                  >
+                    Preferencias de cookies
+                  </button>
+                </li>
+              )}
             </ul>
           </div>
         </div>

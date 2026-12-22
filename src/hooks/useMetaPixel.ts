@@ -1,33 +1,48 @@
 import { useEffect } from 'react'
+import { PIXEL_ID } from '../lib/consent'
 
 /**
- * Loads the Meta Pixel only if VITE_META_PIXEL_ID is set (Vercel env var) —
- * no-ops otherwise, so the site stays clean until the real ID is plugged in.
+ * Carga el Píxel de Meta solo si hay ID (variable VITE_META_PIXEL_ID en Vercel)
+ * y el visitante aceptó las cookies. Los cambios de página los registra el
+ * propio píxel, así que aquí no se repite el PageView.
  */
-export function useMetaPixel() {
+export function useMetaPixel(allowed: boolean) {
   useEffect(() => {
-    const pixelId = import.meta.env.VITE_META_PIXEL_ID
-    if (!pixelId) return
-    if (window.fbq) return
+    if (!allowed || !PIXEL_ID) return
 
-    const fbq: any = function (...args: unknown[]) {
-      fbq.callMethod ? fbq.callMethod(...args) : fbq.queue.push(args)
+    if (!window.fbq) {
+      const fbq: any = function () {
+        // fbevents.js espera el objeto `arguments`, no un arreglo.
+        fbq.callMethod ? fbq.callMethod.apply(fbq, arguments) : fbq.queue.push(arguments)
+      }
+      fbq.push = fbq
+      fbq.loaded = true
+      fbq.version = '2.0'
+      fbq.queue = []
+      window.fbq = fbq
+      window._fbq = fbq
+
+      const script = document.createElement('script')
+      script.async = true
+      script.src = 'https://connect.facebook.net/en_US/fbevents.js'
+      document.head.appendChild(script)
+
+      window.fbq('init', PIXEL_ID)
+      window.fbq('track', 'PageView')
     }
-    fbq.push = fbq
-    fbq.loaded = true
-    fbq.version = '2.0'
-    fbq.queue = []
-    window.fbq = fbq
-    window._fbq = fbq
 
-    const script = document.createElement('script')
-    script.async = true
-    script.src = 'https://connect.facebook.net/en_US/fbevents.js'
-    document.head.appendChild(script)
+    const onClick = (e: MouseEvent) => {
+      const link = (e.target as Element | null)?.closest?.('a[href^="https://wa.me/"]')
+      if (link) window.fbq?.('track', 'Contact')
+    }
+    document.addEventListener('click', onClick, true)
+    return () => document.removeEventListener('click', onClick, true)
+  }, [allowed])
+}
 
-    fbq('init', pixelId)
-    fbq('track', 'PageView')
-  }, [])
+/** Formulario enviado (abre WhatsApp). No hace nada si el píxel no está cargado. */
+export function trackLead() {
+  window.fbq?.('track', 'Lead')
 }
 
 declare global {
