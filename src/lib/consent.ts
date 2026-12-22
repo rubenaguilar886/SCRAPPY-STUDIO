@@ -1,29 +1,28 @@
-/** Elección del visitante sobre las cookies de publicidad. Ningún rastreador carga sin 'granted'. */
-export type Consent = 'granted' | 'denied'
-
+/**
+ * El sitio informa del uso de cookies, pero no pide elegir: el Píxel de Meta
+ * carga en todas las visitas (decisión del dueño, 2026-12-22).
+ */
 const KEY = 'scrappy-cookie-consent'
-export const OPEN_PREFERENCES_EVENT = 'scrappy-open-cookie-preferences'
 
-/** Sin ID no hay rastreador, así que tampoco aviso de cookies. */
 export const PIXEL_ID = import.meta.env.VITE_META_PIXEL_ID
 
-export function getConsent(): Consent | null {
+function read(): string | null {
   try {
-    const value = localStorage.getItem(KEY)
-    return value === 'granted' || value === 'denied' ? value : null
+    return localStorage.getItem(KEY)
   } catch {
     return null
   }
 }
 
-export function saveConsent(value: Consent) {
-  try {
-    localStorage.setItem(KEY, value)
-  } catch {
-    // Navegación privada: la elección vale solo para esta visita.
-  }
-}
+/** Quien rechazó cuando existía esa opción sigue sin ser rastreado. */
+export const hasOptedOut = () => read() === 'denied'
 
-export function openCookiePreferences() {
-  window.dispatchEvent(new Event(OPEN_PREFERENCES_EVENT))
+export const hasSeenNotice = () => read() !== null
+
+export function markNoticeSeen() {
+  try {
+    localStorage.setItem(KEY, 'seen')
+  } catch {
+    // Navegación privada: el aviso puede volver a salir en otra visita.
+  }
 }

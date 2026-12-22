@@ -1,5 +1,5 @@
 import { Routes, Route, useLocation } from 'react-router-dom'
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
 import Navbar from './components/Navbar'
 import Home from './pages/Home'
 import Proyectos from './pages/Proyectos'
@@ -7,7 +7,6 @@ import Contacto from './pages/Contacto'
 import Terminos from './pages/Terminos'
 import Privacidad from './pages/Privacidad'
 import CookieBanner from './components/CookieBanner'
-import { getConsent } from './lib/consent'
 import ContactModal from './components/ContactModal'
 import WhatsAppButton from './components/WhatsAppButton'
 import ProductInquiryModal from './components/ProductInquiryModal'
@@ -34,8 +33,7 @@ function ScrollManager() {
 }
 
 export default function App() {
-  const [consent, setConsent] = useState(getConsent)
-  useMetaPixel(consent === 'granted')
+  useMetaPixel()
   return (
     <ModalProvider>
       <div className="overflow-x-clip">
@@ -51,7 +49,7 @@ export default function App() {
         <WhatsAppButton />
         <ContactModal />
         <ProductInquiryModal />
-        <CookieBanner consent={consent} onChange={setConsent} />
+        <CookieBanner />
       </div>
     </ModalProvider>
   )

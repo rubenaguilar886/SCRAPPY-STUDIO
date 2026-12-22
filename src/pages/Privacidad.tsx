@@ -1,5 +1,4 @@
 import PageShell, { PageHeader } from '../components/PageShell'
-import { openCookiePreferences, PIXEL_ID } from '../lib/consent'
 import { CONTACT_EMAIL } from '../lib/whatsapp'
 import { usePageTitle } from '../hooks/usePageTitle'
 
@@ -34,14 +33,14 @@ const sections: Section[] = [
     body: (
       <>
         <p className="mb-4">
-          Si aceptas en el aviso de cookies, activamos el Píxel de Meta. Registra datos como las páginas que
-          visitas, los clics y botones que usas, tu navegador y tu dirección IP, y puede relacionarlos con tu
-          cuenta de Facebook o Instagram. Nos sirve para medir nuestros anuncios y mostrarlos a personas
-          interesadas. Meta trata estos datos, también fuera del Perú, según su propia política de privacidad.
+          Al visitar esta web se activa el Píxel de Meta. Registra datos como las páginas que visitas, los clics y
+          botones que usas, tu navegador y tu dirección IP, y puede relacionarlos con tu cuenta de Facebook o
+          Instagram. Nos sirve para medir nuestros anuncios y mostrarlos a personas interesadas. Meta trata estos
+          datos, también fuera del Perú, según su propia política de privacidad.
         </p>
         <p>
-          Si rechazas, el píxel no se carga y la web funciona igual. Guardamos tu elección en tu navegador para no
-          preguntarte de nuevo.
+          Si no quieres que se registren, puedes bloquear las cookies de terceros en tu navegador, usar un
+          bloqueador de anuncios o ajustar tus preferencias de anuncios en Facebook e Instagram.
         </p>
       </>
     ),
@@ -70,7 +69,7 @@ export default function Privacidad() {
   usePageTitle('Política de Privacidad')
   return (
     <PageShell>
-      <PageHeader title="Política de Privacidad" subtitle="Qué datos usamos, para qué, y cómo decides tú." />
+      <PageHeader title="Política de Privacidad" subtitle="Qué datos usamos y para qué." />
 
       <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 pb-16 sm:pb-24">
         <div className="max-w-3xl mx-auto flex flex-col gap-10">
@@ -80,16 +79,6 @@ export default function Privacidad() {
               <div className="text-sm sm:text-base text-gray-600 leading-relaxed">{section.body}</div>
             </div>
           ))}
-
-          {PIXEL_ID && (
-            <button
-              type="button"
-              onClick={openCookiePreferences}
-              className="self-start rounded-full bg-gray-900 hover:bg-black text-white text-sm font-medium px-5 py-2.5"
-            >
-              Cambiar mi elección de cookies
-            </button>
-          )}
         </div>
       </div>
     </PageShell>

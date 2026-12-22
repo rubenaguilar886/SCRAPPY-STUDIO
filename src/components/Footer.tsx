@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom'
 import { Mail, Phone } from 'lucide-react'
 import { Logo, Wordmark } from './ui'
-import { openCookiePreferences, PIXEL_ID } from '../lib/consent'
 import { CONTACT_EMAIL, WHATSAPP_NUMBER, waLink } from '../lib/whatsapp'
 
 const navLinks = [
@@ -68,17 +67,6 @@ export default function Footer() {
                   Política de Privacidad
                 </Link>
               </li>
-              {PIXEL_ID && (
-                <li>
-                  <button
-                    type="button"
-                    onClick={openCookiePreferences}
-                    className="text-sm font-medium text-white/80 hover:text-white transition-colors"
-                  >
-                    Preferencias de cookies
-                  </button>
-                </li>
-              )}
             </ul>
           </div>
         </div>

@@ -1,14 +1,14 @@
 import { useEffect } from 'react'
-import { PIXEL_ID } from '../lib/consent'
+import { hasOptedOut, PIXEL_ID } from '../lib/consent'
 
 /**
- * Carga el Píxel de Meta solo si hay ID (variable VITE_META_PIXEL_ID en Vercel)
- * y el visitante aceptó las cookies. Los cambios de página los registra el
- * propio píxel, así que aquí no se repite el PageView.
+ * Carga el Píxel de Meta en todas las visitas si hay ID (variable
+ * VITE_META_PIXEL_ID en Vercel). Los cambios de página los registra el propio
+ * píxel, así que aquí no se repite el PageView.
  */
-export function useMetaPixel(allowed: boolean) {
+export function useMetaPixel() {
   useEffect(() => {
-    if (!allowed || !PIXEL_ID) return
+    if (!PIXEL_ID || hasOptedOut()) return
 
     if (!window.fbq) {
       const fbq: any = function () {
@@ -37,7 +37,7 @@ export function useMetaPixel(allowed: boolean) {
     }
     document.addEventListener('click', onClick, true)
     return () => document.removeEventListener('click', onClick, true)
-  }, [allowed])
+  }, [])
 }
 
 /** Formulario enviado (abre WhatsApp). No hace nada si el píxel no está cargado. */
